@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guru Companion</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101513;color:#ecf4ef;--mint:#91e7b2}
+*{box-sizing:border-box} body{margin:auto;padding:44px 24px;max-width:960px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}
+.header-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end} h1{font-size:2.7rem;letter-spacing:-.06em;margin:0} h2{font-size:1.1rem;margin:0 0 12px} p{color:#becac2;line-height:1.55;margin:9px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{background:#191f1c;border:1px solid #344039;border-radius:15px;padding:20px;min-width:0}
+.full{grid-column:1/-1}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button,select,input{font:inherit;color:inherit;border:1px solid #54665b;background:#252f28;border-radius:8px;padding:8px 12px}
+button{cursor:pointer}button.primary{color:#13291b;background:var(--mint);border-color:var(--mint);font-weight:650}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+dialog{width:min(490px,calc(100% - 32px));max-height:90dvh;overflow:auto;color:inherit;background:#191f1c;border:1px solid #54665b;border-radius:16px;padding:24px}
+dialog::backdrop{background:#000a}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dialog-head h2{margin:0}.fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-bottom:14px}
+input[type=color]{width:64px;min-height:40px;padding:4px}input[type=text]{width:100%}
+label{display:grid;gap:5px;color:#d8e5db;font-size:.9rem}.times{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+video{width:100%;max-width:320px;aspect-ratio:4/3;object-fit:contain;background:#121715;border-radius:8px;margin-top:10px;transform:scaleX(-1)}[hidden]{display:none!important}
+output{display:block;min-height:1.5em;margin-top:10px;color:var(--mint);overflow-wrap:anywhere}
+@media(max-width:660px){.grid{grid-template-columns:1fr}body{padding:24px 16px}}
+</style>
+</head>
+<body>
+<header><h1 id="deviceName">Guru</h1><div class="header-actions"><button id="openSetup">Setup</button><button id="connect" class="primary">Connect via USB</button></div></header>
+<p id="connection" role="status">Connect your buddy to change its settings.</p>
+<div class="grid">
+<section>
+<h2>Study camera</h2>
+<p>Your buddy reacts when you look away during a focus session. The camera runs on this laptop and turns off between sessions.</p>
+<div class="buttons"><button id="tracking" disabled>Enable camera</button><button id="calibrate" disabled>Recalibrate</button></div>
+<output id="camera" aria-live="polite">Camera off.</output>
+<video id="video" playsinline muted hidden></video>
+</section>
+<section>
+<h2>Voice shortcut</h2>
+<p>With Guru connected and this page open, use your computer’s microphone to say “setup mode” or to answer a reminder. Your browser may use an online speech service.</p>
+<div class="buttons"><button id="mic">Enable voice shortcut</button></div>
+<output id="micStatus" aria-live="polite">Microphone off.</output>
+</section>
+<dialog id="setupDialog" aria-labelledby="setupTitle">
+<div class="dialog-head"><h2 id="setupTitle">Buddy setup</h2><button type="button" id="closeSetup">Close</button></div>
+<p id="setupConnection" role="status">Connect Guru to save your settings.</p>
+<div class="buttons"><button type="button" id="setupConnect">Connect Guru</button></div>
+<form id="schedule">
+<div class="fields">
+<label>Name<input id="name" type="text" maxlength="24" value="Guru" required autocomplete="off"></label>
+<label>Face color<input id="color" type="color" value="#7cfade"></label>
+</div>
+<label>Voice<select id="voice" aria-label="Voice"><option value="1">Clear voice (recommended)</option><option value="0">Quick voice</option></select></label>
+<div class="times">
+<label>Time 1<input id="time0" type="time"></label>
+<label>Time 2<input id="time1" type="time"></label>
+<label>Time 3<input id="time2" type="time"></label>
+</div>
+<p>Leave unused times blank. The clock syncs to your laptop when you connect or save.</p>
+<div class="buttons"><button id="save" class="primary" disabled>Save to device</button><button type="button" id="preview" disabled>Preview on speaker</button></div>
+<output id="reminders" aria-live="polite"></output>
+</form>
+</dialog>
+<section class="full">
+<h2>Hardware check</h2>
+<p>Run a 10-second focus session. Double-tap to open Pause and Stop during focus. At the red light and beep, double-tap to start a six-second break. Watch for green and listen for the beep when it ends.</p>
+<div class="buttons"><button id="test" disabled>Run short test</button><button id="sleep" disabled>Sleep / wake</button><button id="reset" disabled>Return to idle</button></div>
+<output id="testResult" aria-live="polite"></output>
+</section>
+</div>
+<script type="module" src="./companion.mjs"></script>
+</body>
+</html>
+
